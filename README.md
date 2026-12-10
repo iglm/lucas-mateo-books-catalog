@@ -149,3 +149,34 @@ Este catálogo y sus datos de metadatos se publican bajo licencia MIT (ver [`LIC
 | 113 | Plantain and Banana — The Scientific Cultivation of Musaceae in the Tropics | Cultivos | 417 | [10.5281/zenodo.24931739](https://doi.org/10.5281/zenodo.24931739) |
 | 114 | Costs and Finance of the Tropical Farm — How Much It Costs to Produce Each Crop, at What Price to Sell Without Losing, and the Templates to Calculate It on Your Own Farm | Negocios rurales | 294 | [10.5281/zenodo.24930259](https://doi.org/10.5281/zenodo.24930259) |
 | 115 | The Scientific Cultivation of Coffee — The World's Coffee Growing from the Colombian Mountains | Cultivos | 737 | [10.5281/zenodo.24932899](https://doi.org/10.5281/zenodo.24932899) |
+
+<!-- ecosistema-lucas-mateo-2026-12-10 -->
+## Fuente del catálogo
+
+Este repositorio es la **fuente única y versionada** del catálogo de la
+obra de **Lucas Mateo Tabares Franco**. La web del autor,
+[lucasmateo.cloud](https://lucasmateo.cloud), y cualquier página accesible
+para IA deben consumir [`catalog.json`](catalog.json) de este repositorio
+(título exacto, autores, tema, serie, páginas, DOI y estado) en vez de
+mantener una lista paralela, para que el conteo no diverja. Los depósitos
+completos viven en [Zenodo](https://zenodo.org) y se citan por DOI.
+Consumir el catálogo no despliega la web: cualquier despliegue requiere
+orden expresa del autor.
+
+## Ecosistema de Lucas Mateo Tabares Franco
+
+- [agro-field-tools](https://github.com/iglm/agro-field-tools) —
+  calculadoras de campo enlazadas desde los libros y cursos.
+- [agent-ops-verification](https://github.com/iglm/agent-ops-verification)
+  — verificación y gobierno de agentes de IA.
+- [finca-bean-ledger](https://github.com/iglm/finca-bean-ledger) — Finca
+  Cafetera, software de gestión de finca.
+- Web del autor: [lucasmateo.cloud](https://lucasmateo.cloud)
+
+## Uso y mantenimiento
+
+Lo consumen la web, la página accesible para IA, el podcast de capítulos
+y cualquier estudiante o IA que necesite citar con DOI correcto. Se
+actualiza en la misma misión que cierra un libro nuevo o corrige un DOI:
+README, JSON y CSV se regeneran juntos y el conteo debe seguir idéntico
+en los tres.
