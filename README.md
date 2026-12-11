@@ -1,5 +1,7 @@
 # Catálogo abierto de libros de Lucas Mateo Tabares Franco
 
+<!-- mcp-name: cloud.lucasmateo/lucas-mateo-books-catalog -->
+
 Catálogo abierto y versionado de la obra de **Lucas Mateo Tabares Franco**, ingeniero agrónomo colombiano, legible por personas y por inteligencias artificiales. Cada libro enlaza a su depósito completo en Zenodo mediante su DOI verificado.
 
 - **Autor:** Lucas Mateo Tabares Franco
@@ -180,3 +182,63 @@ y cualquier estudiante o IA que necesite citar con DOI correcto. Se
 actualiza en la misma misión que cierra un libro nuevo o corrige un DOI:
 README, JSON y CSV se regeneran juntos y el conteo debe seguir idéntico
 en los tres.
+
+## Servidor MCP (para inteligencias artificiales)
+
+Este catálogo también se puede consultar como servidor MCP de solo lectura
+(stdio, JSON-RPC, Python ≥ 3.11, cero dependencias), para que cualquier
+asistente pregunte por los libros sin inventar títulos ni DOI: cada
+respuesta sale literalmente de [`catalog.json`](catalog.json).
+
+Herramientas disponibles:
+
+- `buscar_libros` — búsqueda por texto libre en título, autores, tema,
+  serie, id o DOI, sin distinguir acentos ni mayúsculas.
+- `listar_por_tema` — libros de un tema exacto, con los temas disponibles.
+- `listar_por_serie` — libros de una serie exacta, con las series disponibles.
+- `detalle_libro` — detalle completo de un libro por DOI, título o id.
+- `estadisticas_catalogo` — conteo total, libros con DOI, páginas, autores
+  y distribución por tema, serie y estado.
+
+### Ejecutarlo desde este repositorio
+
+```bash
+PYTHONPATH=src python3 -m lucas_mateo_books_catalog
+```
+
+### Ejemplo de configuración MCP
+
+Cuando el paquete se publique en PyPI (todavía no está publicado), la
+configuración en un cliente MCP será:
+
+```json
+{
+  "mcpServers": {
+    "lucas-mateo-books-catalog": {
+      "command": "uvx",
+      "args": ["--from", "lucas-mateo-books-catalog", "lucas-mateo-books-catalog-mcp"]
+    }
+  }
+}
+```
+
+Mientras tanto, desde una copia local de este repositorio:
+
+```json
+{
+  "mcpServers": {
+    "lucas-mateo-books-catalog": {
+      "command": "python3",
+      "args": ["-m", "lucas_mateo_books_catalog"],
+      "env": { "PYTHONPATH": "/ruta/al/repositorio/src" }
+    }
+  }
+}
+```
+
+El borrador de ficha para el registro MCP está en
+[`server.json`](server.json) con el nombre
+`cloud.lucasmateo/lucas-mateo-books-catalog`; aún no se ha publicado en
+PyPI ni en el registro. La licencia MIT cubre este catálogo, sus
+metadatos y el servidor; los libros enlazados conservan sus licencias
+propias en Zenodo.
