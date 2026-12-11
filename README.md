@@ -24,7 +24,7 @@ El conteo de este README, el JSON y el CSV es idéntico: **115 libros**.
 
 Cite cada libro por su DOI de Zenodo, por ejemplo:
 
-> Tabares Franco, L. M. (2026). *Título del libro*. Zenodo. https://doi.org/10.5281/zenodo.XXXXXXX
+> Tabares Franco, L. M. (2026). *Título del libro*. Zenodo. https://doi.org/10.5281/zenodo.24721328
 
 Para citar este catálogo como conjunto, enlace este repositorio e indique la fecha de corte.
 
