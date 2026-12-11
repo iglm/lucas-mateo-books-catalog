@@ -4,9 +4,9 @@
 
 <p align="center"><strong>Español</strong> · <a href="https://lucasmateo.cloud">lucasmateo.cloud</a> · <a href="https://github.com/iglm">Perfil de Lucas Mateo Tabares Franco</a></p>
 
-# Catálogo abierto de libros
+# Catálogo abierto de libros y artículos
 
-Catálogo abierto y versionado de la obra de **Lucas Mateo Tabares Franco**, ingeniero agrónomo colombiano. Cada libro enlaza a su depósito completo en Zenodo mediante su DOI verificado; README, JSON y CSV salen de la misma fuente para no divergir.
+Catálogo abierto y versionado de la obra de **Lucas Mateo Tabares Franco**, ingeniero agrónomo colombiano: **115 libros** y **14.842 artículos** agrupados en **24 temas**, cada uno enlazado a su depósito en Zenodo por DOI. Sirve para encontrar y decidir leyendo solo este repositorio.
 
 <!-- mcp-name: cloud.lucasmateo/lucas-mateo-books-catalog -->
 
@@ -15,7 +15,11 @@ Catálogo abierto y versionado de la obra de **Lucas Mateo Tabares Franco**, ing
 ```mermaid
 flowchart LR
   A["✍️ Autor"] --> B["📚 115 libros"]
+  A --> H["📰 14.842 artículos"]
+  H --> I["🗂️ 24 temas"]
+  I --> J["🧭 DECISIONES.md"]
   B --> C["🔗 DOI Zenodo verificado"]
+  H --> C
   B --> D["🧾 JSON"]
   B --> E["📊 CSV"]
   B --> F["🧩 Servidor MCP"]
@@ -30,6 +34,48 @@ flowchart LR
 | `catalog.json` | Datos estructurados completos |
 | `catalog.csv` | Hojas de cálculo y análisis |
 | Servidor MCP | Consulta por inteligencias artificiales |
+
+## Libros y artículos para decidir sin leer todo
+
+Este repositorio ya no es solo de libros: reúne **115 libros** y **14.842 artículos** de Zenodo agrupados en **24 temas**, corte **2026-12-11**, para que Lucas Mateo Tabares Franco tome decisiones leyendo solo este repo.
+
+| Qué buscar | Abrir |
+|---|---|
+| Resumen para decidir: totales, temas, idiomas, más descargados y vacíos | [DECISIONES.md](DECISIONES.md) |
+| Artículos agrupados por tema, una lista por tema | [articulos/README.md](articulos/README.md) |
+| Buscar artículo por palabra, DOI o palabra clave | [articulos.csv](articulos.csv) · [articulos.json](articulos.json) |
+| Libros con DOI | tabla de libros más abajo · [catalog.json](catalog.json) · [catalog.csv](catalog.csv) |
+
+### Artículos por tema
+
+| Tema | Artículos | % | Abrir |
+|---|---:|---:|---|
+| Café | 1601 | 10.8 % | [ver lista](articulos/temas/cafe.md) |
+| Granos, papa, yuca y tubérculos | 1564 | 10.5 % | [ver lista](articulos/temas/granos-tuberculos.md) |
+| Otros frutales | 1309 | 8.8 % | [ver lista](articulos/temas/otros-frutales.md) |
+| Otros temas | 1033 | 7.0 % | [ver lista](articulos/temas/otros-temas.md) |
+| Cítricos y lima Tahití | 923 | 6.2 % | [ver lista](articulos/temas/citricos.md) |
+| Aguacate | 757 | 5.1 % | [ver lista](articulos/temas/aguacate.md) |
+| Plátano y banano | 726 | 4.9 % | [ver lista](articulos/temas/platano-banano.md) |
+| Suelos, materia orgánica y encalado | 726 | 4.9 % | [ver lista](articulos/temas/suelos.md) |
+| Sanidad vegetal y manejo de plagas | 677 | 4.6 % | [ver lista](articulos/temas/sanidad-vegetal.md) |
+| Mango | 660 | 4.4 % | [ver lista](articulos/temas/mango.md) |
+| Nutrición vegetal y fertilización | 636 | 4.3 % | [ver lista](articulos/temas/nutricion-fertilizacion.md) |
+| Agua, riego y fertirriego | 612 | 4.1 % | [ver lista](articulos/temas/agua-riego.md) |
+| Cacao | 581 | 3.9 % | [ver lista](articulos/temas/cacao.md) |
+| Hortalizas | 561 | 3.8 % | [ver lista](articulos/temas/hortalizas.md) |
+| Maracuyá y pasifloras | 482 | 3.2 % | [ver lista](articulos/temas/pasifloras.md) |
+| Ganadería, pastos y forrajes | 479 | 3.2 % | [ver lista](articulos/temas/ganaderia-pastos.md) |
+| Microbiología y bioinsumos | 318 | 2.1 % | [ver lista](articulos/temas/microbiologia-bioinsumos.md) |
+| Costos, negocios y desarrollo rural | 230 | 1.5 % | [ver lista](articulos/temas/costos-negocios.md) |
+| Biogás, residuos y energía rural | 220 | 1.5 % | [ver lista](articulos/temas/biogas-residuos.md) |
+| Tecnología, IA, medición y datos | 210 | 1.4 % | [ver lista](articulos/temas/tecnologia-ia-datos.md) |
+| Fisiología vegetal, poda y densidad | 194 | 1.3 % | [ver lista](articulos/temas/fisiologia.md) |
+| Poscosecha, calidad e inocuidad | 169 | 1.1 % | [ver lista](articulos/temas/poscosecha-inocuidad.md) |
+| Apicultura y polinizadores | 167 | 1.1 % | [ver lista](articulos/temas/apicultura.md) |
+| Educación, método y publicación | 7 | 0.0 % | [ver lista](articulos/temas/educacion-metodo.md) |
+
+Cada artículo tiene un solo tema principal, cultivo específico primero, para que los conteos sumen 14.842 sin duplicar. Idiomas: español 7.658 e inglés 7.184. Método y límites en [DECISIONES.md](DECISIONES.md).
 
 ## Datos estructurados
 
