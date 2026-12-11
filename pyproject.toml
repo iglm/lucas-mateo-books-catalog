@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lucas-mateo-books-catalog"
+version = "0.1.0"
+description = "Servidor MCP de solo lectura sobre el catálogo abierto de libros de Lucas Mateo Tabares Franco, con DOI de Zenodo verificados."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Lucas Mateo Tabares Franco" }]
+keywords = ["mcp", "catalogo", "libros", "zenodo", "doi", "agricultura"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Agriculture",
+]
+dependencies = []
+
+[project.scripts]
+lucas-mateo-books-catalog-mcp = "lucas_mateo_books_catalog.server:main"
+
+[project.urls]
+Homepage = "https://lucasmateo.cloud"
+Repository = "https://github.com/iglm/lucas-mateo-books-catalog"
+
+[tool.hatch.build]
+packages = ["src/lucas_mateo_books_catalog"]
+
+# catalog.json vive una sola vez, en la raíz del repositorio, para que el
+# conteo README/JSON/CSV no diverja. Al construir la rueda se inyecta dentro
+# del paquete, así el servidor instalado funciona sin el repositorio.
+[tool.hatch.build.targets.wheel.force-include]
+"catalog.json" = "lucas_mateo_books_catalog/catalog.json"
+
+[tool.hatch.build.targets.sdist.force-include]
+"catalog.json" = "catalog.json"
+"server.json" = "server.json"
