@@ -262,3 +262,63 @@ El borrador de ficha para el registro MCP está en
 PyPI ni en el registro. La licencia MIT cubre este catálogo, sus
 metadatos y el servidor; los libros enlazados conservan sus licencias
 propias en Zenodo.
+
+## 🔀 Flujos de trabajo
+
+Estos tres diagramas muestran cómo se organiza el catálogo, cómo lo usa
+una persona o una inteligencia artificial y cómo se verifica que README,
+JSON, CSV y servidor MCP nunca cuenten historias distintas.
+
+### 1. Arquitectura
+
+Una sola fuente de datos alimenta todas las salidas. Cada libro vive en
+Zenodo con su DOI; este repositorio guarda los metadatos y los sirve en
+cuatro formatos que no deben divergir.
+
+```mermaid
+flowchart LR
+  A["📚 Libros depositados en Zenodo"] --> B["🔗 DOI verificado por libro"]
+  B --> C["🗂️ Fuente única del catálogo"]
+  C --> D["📄 README para lectura humana"]
+  C --> E["🧾 catalog.json estructurado"]
+  C --> F["📊 catalog.csv para hojas de cálculo"]
+  C --> G["🧩 Servidor MCP de solo lectura"]
+  D --> H["👩‍🌾 Lectoras y lectores"]
+  E --> I["💻 Programas y análisis"]
+  F --> I
+  G --> J["🤖 Inteligencias artificiales"]
+  B --> K["🌐 lucasmateo.cloud"]
+```
+
+### 2. Flujo de trabajo y uso paso a paso
+
+```mermaid
+flowchart TD
+  A["1. Buscar por tema, título o serie"] --> B{"¿Cómo consultas?"}
+  B -->|Persona| C["2. Revisar la tabla del README"]
+  B -->|Programa o IA| D["2. Consultar catalog.json, catalog.csv o el MCP"]
+  C --> E["3. Abrir el DOI del libro elegido"]
+  D --> E
+  E --> F["4. Confirmar en Zenodo título y autoría"]
+  F --> G["5. Descargar el libro completo"]
+  G --> H["6. Citar siempre por su DOI"]
+```
+
+### 3. Verificación y calidad
+
+Ninguna salida se corrige a mano por separado: si algo no cuadra, se
+corrige la fuente y se regeneran README, JSON y CSV juntos.
+
+```mermaid
+flowchart TD
+  A["📥 Libro nuevo o dato corregido"] --> B{"¿El DOI resuelve en Zenodo?"}
+  B -->|No| X["⛔ No entra al catálogo"]
+  B -->|Sí| C{"¿Título, autoría y páginas coinciden con el depósito?"}
+  C -->|No| Y["↩️ Corregir en la fuente única"]
+  Y --> B
+  C -->|Sí| D["🔄 Regenerar README, JSON y CSV desde la fuente"]
+  D --> E{"¿El conteo es idéntico en los tres formatos?"}
+  E -->|No| Y
+  E -->|Sí| F["🧪 Probar el servidor MCP"]
+  F --> G["✅ Publicar con evidencia de la verificación"]
+```
