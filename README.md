@@ -1,15 +1,35 @@
-# Catálogo abierto de libros de Lucas Mateo Tabares Franco
+<p align="center"><img src="assets/readme-hero.svg" alt="Catálogo abierto de libros — Lucas Mateo Tabares Franco" width="100%"></p>
+
+<p align="center">[![License: MIT](https://img.shields.io/badge/license-MIT-16a34a?style=flat-square)](LICENSE) [![Python](https://img.shields.io/badge/Python-0f3d24?style=flat-square&logo=python&logoColor=white)](https://github.com/iglm/lucas-mateo-books-catalog) [![Last commit](https://img.shields.io/github/last-commit/iglm/lucas-mateo-books-catalog?style=flat-square&color=f59e0b)](https://github.com/iglm/lucas-mateo-books-catalog/commits) [![Author](https://img.shields.io/badge/author-Lucas%20Mateo%20Tabares%20Franco-7c4a12?style=flat-square)](https://lucasmateo.cloud)</p>
+
+<p align="center"><strong>Español</strong> · <a href="https://lucasmateo.cloud">lucasmateo.cloud</a> · <a href="https://github.com/iglm">Perfil de Lucas Mateo Tabares Franco</a></p>
+
+# Catálogo abierto de libros
+
+Catálogo abierto y versionado de la obra de **Lucas Mateo Tabares Franco**, ingeniero agrónomo colombiano. Cada libro enlaza a su depósito completo en Zenodo mediante su DOI verificado; README, JSON y CSV salen de la misma fuente para no divergir.
 
 <!-- mcp-name: cloud.lucasmateo/lucas-mateo-books-catalog -->
 
-Catálogo abierto y versionado de la obra de **Lucas Mateo Tabares Franco**, ingeniero agrónomo colombiano, legible por personas y por inteligencias artificiales. Cada libro enlaza a su depósito completo en Zenodo mediante su DOI verificado.
+## Arquitectura en una mirada
 
-- **Autor:** Lucas Mateo Tabares Franco
-- **Fecha de corte:** 2026-12-10
-- **Total de libros incluidos:** 115
-- **Con DOI de Zenodo verificado:** 115 de 115
-- **Web del autor:** https://lucasmateo.cloud
-- **Depósitos:** https://zenodo.org
+```mermaid
+flowchart LR
+  A["✍️ Autor"] --> B["📚 115 libros"]
+  B --> C["🔗 DOI Zenodo verificado"]
+  B --> D["🧾 JSON"]
+  B --> E["📊 CSV"]
+  B --> F["🧩 Servidor MCP"]
+  C --> G["🌐 lucasmateo.cloud"]
+```
+
+## Qué incluye
+
+| Formato | Para quién |
+|---|---|
+| README | Lectura y búsqueda humana |
+| `catalog.json` | Datos estructurados completos |
+| `catalog.csv` | Hojas de cálculo y análisis |
+| Servidor MCP | Consulta por inteligencias artificiales |
 
 ## Datos estructurados
 
