@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/readme-hero.svg" alt="Catálogo abierto de libros — Lucas Mateo Tabares Franco" width="100%"></p>
 
-<p align="center">[![License: MIT](https://img.shields.io/badge/license-MIT-16a34a?style=flat-square)](LICENSE) [![Python](https://img.shields.io/badge/Python-0f3d24?style=flat-square&logo=python&logoColor=white)](https://github.com/iglm/lucas-mateo-books-catalog) [![Last commit](https://img.shields.io/github/last-commit/iglm/lucas-mateo-books-catalog?style=flat-square&color=f59e0b)](https://github.com/iglm/lucas-mateo-books-catalog/commits) [![Author](https://img.shields.io/badge/author-Lucas%20Mateo%20Tabares%20Franco-7c4a12?style=flat-square)](https://lucasmateo.cloud)</p>
+<p align="center">[![License: MIT](https://img.shields.io/badge/license-MIT-16a34a?style=flat-square)](LICENSE) [![Python](https://img.shields.io/badge/Python-0f3d24?style=flat-square&logo=python&logoColor=white)](https://github.com/iglm/lucas-mateo-books-catalog) [![Pruebas](https://github.com/iglm/lucas-mateo-books-catalog/actions/workflows/pruebas.yml/badge.svg)](https://github.com/iglm/lucas-mateo-books-catalog/actions/workflows/pruebas.yml) [![Last commit](https://img.shields.io/github/last-commit/iglm/lucas-mateo-books-catalog?style=flat-square&color=f59e0b)](https://github.com/iglm/lucas-mateo-books-catalog/commits) [![Author](https://img.shields.io/badge/author-Lucas%20Mateo%20Tabares%20Franco-7c4a12?style=flat-square)](https://lucasmateo.cloud)</p>
 
 <p align="center"><strong>Español</strong> · <a href="https://lucasmateo.cloud">lucasmateo.cloud</a> · <a href="https://github.com/iglm">Perfil de Lucas Mateo Tabares Franco</a></p>
 
@@ -308,6 +308,37 @@ El borrador de ficha para el registro MCP está en
 PyPI ni en el registro. La licencia MIT cubre este catálogo, sus
 metadatos y el servidor; los libros enlazados conservan sus licencias
 propias en Zenodo.
+
+## Reglas de hierro, plantilla de DOI y búsqueda local
+
+Este catálogo se rige por las reglas de hierro de la casa de
+**Lucas Mateo Tabares Franco**: sin prueba no hay completado (los conteos
+de libros y artículos y el servidor MCP se comprueban con las pruebas de
+`tests/` en CI en cada cambio); si no se sabe, se consulta antes de
+inventar (un DOI no contrastado se marca [por verificar] y no entra como
+verificado); el error se admite primero en la corrección; lo corregido no
+se repite porque se vuelve prueba el mismo día; y jamás secretos en
+archivos. Autor completo siempre: Lucas Mateo Tabares Franco. Licencia
+MIT para el catálogo y sus metadatos; cada obra conserva la suya en Zenodo.
+
+Todo libro o artículo que entre o se corrija usa esta plantilla fija:
+
+```text
+Título: [exacto, contrastado título contra título en Zenodo]
+Autores: [completos, sin abreviar a Lucas Mateo Tabares Franco]
+DOI: [10.5281/zenodo.NNNNNNNN, resuelto y re-leído | [por verificar]]
+Grupo: [libro o artículo] · Tema principal: [uno solo, cultivo primero]
+Conteos: [README, JSON y CSV actualizados en el mismo commit y sumando]
+Prueba: [tests/ en verde en CI antes de declarar el corte]
+```
+
+**Búsqueda semántica local (uso sugerido, opcional):** quien quiera buscar
+por significado y no solo por palabra puede construir su propio índice
+local con turbovec sobre `catalog.json` y `articulos.json` en su máquina.
+El índice es un artefacto personal: no se sube a este repositorio ni a
+ningún servicio, y menos aún índices construidos sobre material privado.
+El catálogo público sigue siendo la fuente; el índice local solo acelera
+encontrar el DOI correcto para citarlo.
 
 ## 🔀 Flujos de trabajo
 
