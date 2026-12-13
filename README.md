@@ -400,15 +400,6 @@ flowchart TD
   F --> G["✅ Publicar con evidencia de la verificación"]
 ```
 
+---
 
-## Estado, uso y privacidad (revisión 2026-12-13)
-
-**Qué hace:** Catálogo abierto de Lucas Mateo Tabares Franco: 115 libros y 14.842 artículos Zenodo agrupados en 24 temas para encontrar y decidir
-
-**Estado:** activo y en mantenimiento por la casa; revisión de documentación del 2026-12-13.
-
-**Uso:** buscar por tema o título y citar siempre el DOI de la obra elegida.
-
-**Privacidad:** sin claves, tokens, credenciales ni datos personales u operativos privados en este README; los secretos viven fuera del repositorio, en el almacén seguro.
-
-**Autor:** Lucas Mateo Tabares Franco.
+*Cierre (revisión 2026-12-13): activo y en mantenimiento por la casa. Uso: buscar por tema o título y citar siempre el DOI de la obra elegida. Sin claves, tokens ni datos privados en este README; los secretos viven fuera del repositorio, en el almacén seguro. Autor: Lucas Mateo Tabares Franco.*
